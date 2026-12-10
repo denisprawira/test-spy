@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_links_product_links",
+  "info": {
+    "displayName": "Product link",
+    "description": "Ticker link to a product."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "product": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::product.product",
+      "required": true
+    }
+  }
+}

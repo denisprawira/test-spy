@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_links_shop_category_links",
+  "info": {
+    "displayName": "Shop category link",
+    "description": "Ticker link to a shop category."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "shopCategory": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::shop-category.shop-category",
+      "required": true
+    }
+  }
+}

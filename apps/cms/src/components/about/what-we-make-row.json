@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_about_what_we_make_rows",
+  "info": {
+    "displayName": "What we make row",
+    "description": "Link a collection or a shop category, not both."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    },
+    "collection": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::collection.collection"
+    },
+    "shopCategory": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::shop-category.shop-category"
+    },
+    "linkLabel": {
+      "type": "string"
+    }
+  }
+}

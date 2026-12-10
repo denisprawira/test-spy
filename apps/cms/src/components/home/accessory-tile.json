@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_home_accessory_tiles",
+  "info": {
+    "displayName": "Accessory tile",
+    "description": "Link an accessories product."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "product": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::product.product"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.photo"
+    }
+  }
+}

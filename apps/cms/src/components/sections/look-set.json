@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_look_sets",
+  "info": {
+    "displayName": "Look set",
+    "description": "Two or three looks."
+  },
+  "options": {},
+  "attributes": {
+    "looks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.look",
+      "required": true,
+      "min": 2,
+      "max": 3
+    }
+  }
+}

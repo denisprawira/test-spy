@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_site_default_seos",
+  "info": {
+    "displayName": "Default SEO",
+    "description": "Fallback SEO. The title template must contain %s, which is replaced by the page title."
+  },
+  "options": {},
+  "attributes": {
+    "titleTemplate": {
+      "type": "string",
+      "regex": "%s"
+    },
+    "description": {
+      "type": "text"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.photo"
+    }
+  }
+}

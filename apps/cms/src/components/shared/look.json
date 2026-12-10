@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_shared_looks",
+  "info": {
+    "displayName": "Look",
+    "description": "A photo linked to products or collections. Opens its first product, or its first collection if it has no products."
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.photo",
+      "required": true
+    },
+    "products": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    },
+    "collections": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::collection.collection"
+    }
+  }
+}

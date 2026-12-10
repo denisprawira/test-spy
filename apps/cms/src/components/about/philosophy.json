@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_about_philosophys",
+  "info": {
+    "displayName": "Philosophy"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "body": {
+      "type": "text"
+    },
+    "detailImage": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.photo"
+    },
+    "detailCaption": {
+      "type": "string"
+    },
+    "images": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.photo",
+      "max": 2
+    }
+  }
+}

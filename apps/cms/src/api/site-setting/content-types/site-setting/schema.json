@@ -1,0 +1,52 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Site settings",
+    "description": "Global settings and defaults."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "stockistUrl": {
+      "type": "string",
+      "required": true,
+      "regex": "^https?://\\S+$"
+    },
+    "stockistNote": {
+      "type": "text"
+    },
+    "contactEmail": {
+      "type": "email"
+    },
+    "socials": {
+      "type": "component",
+      "repeatable": true,
+      "component": "site.social"
+    },
+    "newsletter": {
+      "type": "component",
+      "repeatable": false,
+      "component": "site.newsletter"
+    },
+    "itemDefaults": {
+      "type": "component",
+      "repeatable": false,
+      "component": "site.item-defaults"
+    },
+    "currentLookbook": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::lookbook.lookbook"
+    },
+    "defaultSeo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "site.default-seo"
+    }
+  }
+}

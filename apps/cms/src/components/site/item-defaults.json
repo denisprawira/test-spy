@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_site_item_defaults",
+  "info": {
+    "displayName": "Item defaults",
+    "description": "Shown on every item page."
+  },
+  "options": {},
+  "attributes": {
+    "care": {
+      "type": "text"
+    },
+    "delivery": {
+      "type": "text"
+    },
+    "returns": {
+      "type": "text"
+    }
+  }
+}

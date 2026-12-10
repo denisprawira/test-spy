@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_shared_photos",
+  "info": {
+    "displayName": "Photo",
+    "description": "An image with alt text. Use for every image."
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "alt": {
+      "type": "string",
+      "required": true
+    },
+    "focus": {
+      "type": "enumeration",
+      "enum": [
+        "center",
+        "top",
+        "bottom",
+        "left",
+        "right"
+      ],
+      "default": "center"
+    }
+  }
+}

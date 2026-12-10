@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "colours",
+  "info": {
+    "singularName": "colour",
+    "pluralName": "colours",
+    "displayName": "Colour",
+    "description": "A colourway with its swatch hex."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "hex": {
+      "type": "string",
+      "required": true,
+      "regex": "^#[0-9a-f]{6}$"
+    },
+    "products": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product.product",
+      "mappedBy": "colourways"
+    }
+  }
+}

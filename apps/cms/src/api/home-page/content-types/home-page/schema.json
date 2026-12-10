@@ -1,0 +1,75 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home page",
+    "description": "The home page."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "home.hero"
+    },
+    "ticker": {
+      "type": "dynamiczone",
+      "components": [
+        "links.product-link",
+        "links.collection-link",
+        "links.shop-category-link",
+        "links.lookbook-link"
+      ],
+      "max": 8
+    },
+    "shopBy": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::shop-category.shop-category",
+      "required": true
+    },
+    "newArrivals": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    },
+    "featuredEdit": {
+      "type": "component",
+      "repeatable": false,
+      "component": "home.featured-edit"
+    },
+    "menPicks": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    },
+    "womenEdit": {
+      "type": "component",
+      "repeatable": false,
+      "component": "home.women-edit"
+    },
+    "accessories": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.accessory-tile",
+      "required": true,
+      "min": 2,
+      "max": 2
+    },
+    "campaign": {
+      "type": "component",
+      "repeatable": false,
+      "component": "home.campaign"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

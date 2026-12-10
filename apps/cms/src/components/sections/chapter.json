@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sections_chapters",
+  "info": {
+    "displayName": "Chapter",
+    "description": "A chapter title over a full photo."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.photo",
+      "required": true
+    }
+  }
+}

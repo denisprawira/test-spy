@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_about_intros",
+  "info": {
+    "displayName": "Intro"
+  },
+  "options": {},
+  "attributes": {
+    "statement": {
+      "type": "text"
+    },
+    "lead": {
+      "type": "text"
+    }
+  }
+}

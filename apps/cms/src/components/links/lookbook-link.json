@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_links_lookbook_links",
+  "info": {
+    "displayName": "Lookbook link",
+    "description": "Ticker link to a lookbook."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "lookbook": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::lookbook.lookbook",
+      "required": true
+    }
+  }
+}

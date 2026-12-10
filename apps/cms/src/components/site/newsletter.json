@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_site_newsletters",
+  "info": {
+    "displayName": "Newsletter",
+    "description": "Newsletter sign-up copy."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "line": {
+      "type": "string"
+    }
+  }
+}

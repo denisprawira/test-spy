@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_home_featured_edits",
+  "info": {
+    "displayName": "Featured edit",
+    "description": "Pick exactly 2 items."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "collection": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::collection.collection"
+    },
+    "items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    },
+    "images": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.photo",
+      "max": 2
+    }
+  }
+}

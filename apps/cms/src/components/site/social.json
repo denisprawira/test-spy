@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_site_socials",
+  "info": {
+    "displayName": "Social",
+    "description": "A social profile link."
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "string",
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true,
+      "regex": "^https?://\\S+$"
+    }
+  }
+}

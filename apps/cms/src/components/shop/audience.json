@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shop_audiences",
+  "info": {
+    "displayName": "Audience",
+    "description": "One audience whose products the category shows."
+  },
+  "options": {},
+  "attributes": {
+    "audience": {
+      "type": "enumeration",
+      "enum": [
+        "men",
+        "women",
+        "kids",
+        "youth",
+        "accessories"
+      ],
+      "required": true
+    }
+  }
+}

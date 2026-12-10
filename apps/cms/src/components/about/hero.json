@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_about_heros",
+  "info": {
+    "displayName": "About hero"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.photo"
+    }
+  }
+}

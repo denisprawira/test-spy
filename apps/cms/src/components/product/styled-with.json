@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_product_styled_withs",
+  "info": {
+    "displayName": "Styled with",
+    "description": "Up to 3 products. If empty, the front end picks items by audience."
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.photo"
+    },
+    "items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    }
+  }
+}

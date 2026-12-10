@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_look_pairs",
+  "info": {
+    "displayName": "Look pair",
+    "description": "Two looks side by side."
+  },
+  "options": {},
+  "attributes": {
+    "line": {
+      "type": "string"
+    },
+    "looks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.look",
+      "required": true,
+      "min": 2,
+      "max": 2
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product",
+    "description": "A garment or accessory."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "audience": {
+      "type": "enumeration",
+      "enum": [
+        "men",
+        "women",
+        "kids",
+        "youth",
+        "accessories"
+      ],
+      "required": true
+    },
+    "category": {
+      "type": "string",
+      "required": true,
+      "maxLength": 24
+    },
+    "type": {
+      "type": "string",
+      "required": true
+    },
+    "fabric": {
+      "type": "string",
+      "required": true
+    },
+    "colourways": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::colour.colour",
+      "inversedBy": "products",
+      "required": true
+    },
+    "collections": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::collection.collection",
+      "inversedBy": "products",
+      "required": true
+    },
+    "mainImage": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.photo",
+      "required": true
+    },
+    "detailImages": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.photo",
+      "max": 3
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 240
+    },
+    "care": {
+      "type": "text"
+    },
+    "stockistUrl": {
+      "type": "string",
+      "regex": "^https?://\\S+$"
+    },
+    "styledWith": {
+      "type": "component",
+      "repeatable": false,
+      "component": "product.styled-with"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}
