@@ -1,0 +1,17 @@
+{
+  // Type-checks the scripts (run: node_modules/.bin/tsc -p scripts). Node runs them directly by
+  // stripping types, so only erasable syntax is allowed. Strapi's own compile excludes this folder.
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true
+  },
+  "include": ["./**/*.mts"]
+}
