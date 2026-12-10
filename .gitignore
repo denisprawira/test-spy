@@ -1,0 +1,8 @@
+# The real env file (copy .env.example to make it) and the per-app copies `pnpm env:sync` writes
+.env
+.env.tmp
+apps/cms/.env
+apps/web/.env.local
+
+node_modules/
+.DS_Store

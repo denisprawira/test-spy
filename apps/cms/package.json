@@ -1,0 +1,49 @@
+{
+  "name": "app",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.28.0",
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "seed": "node --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/seed/index.mts",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+  },
+  "dependencies": {
+    "@sensinum/strapi-plugin-mcp": "1.1.4",
+    "@strapi/database": "5.65.0",
+    "@strapi/design-system": "2.3.1",
+    "@strapi/icons": "2.3.1",
+    "@strapi/plugin-cloud": "5.65.0",
+    "@strapi/plugin-documentation": "5.65.0",
+    "@strapi/plugin-users-permissions": "5.65.0",
+    "@strapi/provider-upload-aws-s3": "5.65.0",
+    "@strapi/strapi": "5.65.0",
+    "pg": "8.20.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "c48effe3-fdb4-4b73-8f83-131429e2409d",
+    "installId": "927797878fac39fc4326b0ca336f28e25fee89937c1f8cd50dc3add83559921d"
+  }
+}
