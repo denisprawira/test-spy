@@ -12,6 +12,7 @@
     "seed": "node scripts/cms.mjs seed",
     "cms:types": "pnpm --filter ./apps/web cms:types",
     "build": "pnpm env:sync && pnpm --filter ./apps/web build",
+    "start": "pnpm --filter ./apps/web start",
     "lint": "pnpm --filter ./apps/web lint"
   },
   "devDependencies": {
