@@ -4,7 +4,7 @@
 // - the page copy transcribed in pages.mts: the lookbook, site settings, home page and about page.
 // It also lets the Public role read those content types (find, findOne), so the website needs no token.
 //
-// Run it inside the Strapi container: `pnpm seed` from the repo root (or from apps/cms in the container).
+// Run it with `pnpm seed` from the repo root.
 // It can run again: photos are matched by file name, colours by name and everything else by slug,
 // then updated in place. A re-run therefore resets seeded entries to these values.
 
@@ -38,7 +38,7 @@ type SiteData = typeof import('../../../web/lib/data.ts');
 type PhotoKey = keyof SiteData['photos'];
 type ContentTypeUID = Parameters<Core.Strapi['documents']>[0];
 
-// apps/web: next to apps/cms on the host, mounted read-only at /web in the container.
+// apps/web: next to apps/cms.
 const WEB_DIR = fileURLToPath(new URL('../../../web/', import.meta.url));
 const DATA_FILE = path.join(WEB_DIR, 'lib', 'data.ts');
 
@@ -147,7 +147,7 @@ const seed = async (strapi: Core.Strapi, site: SiteData): Promise<void> => {
         count('Photos', false);
         continue;
       }
-      // The upload service works on its own copy, so the read-only /web mount is never touched.
+      // The upload service works on its own copy, so apps/web's photo is never touched.
       const copy = path.join(workDir, name);
       await copyFile(path.join(WEB_DIR, 'public', photo.src), copy);
       const [uploaded] = (await strapi.plugin('upload').service('upload').upload({
@@ -383,7 +383,7 @@ const describe = (error: unknown): string => {
 const main = async (): Promise<void> => {
   if (!existsSync(DATA_FILE)) {
     throw new Error(
-      `Cannot find ${DATA_FILE}. The seeder reads the site's data from apps/web, which docker-compose.yml mounts at /web.`,
+      `Cannot find ${DATA_FILE}. The seeder reads the site's data from apps/web, next to apps/cms.`,
     );
   }
   const site = (await import(DATA_FILE)) as SiteData;

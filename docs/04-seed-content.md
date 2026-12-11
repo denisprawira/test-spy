@@ -41,7 +41,7 @@ The website has no value for these, so they stay empty: the product fields `desc
 Check the types after a change:
 
 ```sh
-docker compose exec strapi node_modules/.bin/tsc -p scripts
+pnpm cms exec tsc -p scripts
 ```
 
 When the schema in `apps/cms/src` changes, update the seeder too: Strapi rejects unknown fields and missing required ones.

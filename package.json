@@ -5,10 +5,11 @@
   "scripts": {
     "env:sync": "node scripts/sync-env.mjs",
     "dev": "pnpm env:sync && concurrently --names cms,web --prefix-colors blue,magenta --kill-others \"pnpm dev:cms\" \"pnpm dev:web\"",
-    "dev:cms": "pnpm env:sync && docker compose up -d && docker compose logs --follow --tail 30 --no-log-prefix strapi",
+    "dev:cms": "pnpm env:sync && docker compose up -d --wait && node scripts/cms.mjs install && node scripts/cms.mjs develop",
     "dev:web": "pnpm env:sync && pnpm --filter ./apps/web dev",
     "stop": "docker compose stop",
-    "seed": "docker compose exec -T strapi pnpm seed",
+    "cms": "node scripts/cms.mjs",
+    "seed": "node scripts/cms.mjs seed",
     "cms:types": "pnpm --filter ./apps/web cms:types",
     "build": "pnpm env:sync && pnpm --filter ./apps/web build",
     "lint": "pnpm --filter ./apps/web lint"

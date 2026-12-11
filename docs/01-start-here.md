@@ -13,7 +13,7 @@ flowchart LR
   claude["Claude Code"] -->|MCP| strapi
   site["Website<br/>apps/web"] -->|reads content| strapi
   strapi --> db[("PostgreSQL")]
-  strapi --> media[/"photos<br/>apps/cms/public/uploads"/]
+  strapi --> media[/"photos<br/>MinIO"/]
 ```
 
 ## Read in this order

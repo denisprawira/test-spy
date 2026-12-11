@@ -214,9 +214,9 @@ A photo's `focus` works like the CSS `object-position`.
 ## Changing the schema
 
 1. Edit the JSON in `apps/cms/src`, or use the **Content-Type Builder** in the admin panel, which writes the same files. The builder only works locally.
-2. Strapi restarts and updates the database. Check `docker compose logs strapi` for errors.
+2. Strapi restarts and updates the database. Check the `[cms]` log for errors.
 3. **Don't rename or delete a field that has content.** Strapi treats a rename as a new field, and the old content is lost.
-4. Check the types: `docker compose exec strapi node_modules/.bin/tsc --noEmit`
+4. Check the types: `pnpm cms exec tsc --noEmit`
 5. Update the website's types: `pnpm cms:types` ([7. How the website reads Strapi](07-website-and-strapi.md#when-the-schema-changes)).
 6. Update the seeder ([4. Fill Strapi with content](04-seed-content.md#changing-the-seeder)) and this page.
 7. For a new content type: tick it on the admin tokens that need it ([6. Add and edit content](06-add-content.md#with-claude-code)).

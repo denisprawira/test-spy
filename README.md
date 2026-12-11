@@ -70,19 +70,19 @@ Everything is in [`docs/`](docs), in reading order. 1 to 5 are the setup, in ord
 ## Three rules
 
 - **Edit only the root `.env`.** `apps/cms/.env` and `apps/web/.env.local` are copies and get overwritten. [More](docs/03-env-variables.md)
-- **Install Strapi packages inside Docker only**, never with pnpm on your computer. Strapi won't start otherwise. [How](docs/02-run-locally.md#rules)
+- **Use `pnpm cms` for Strapi**, such as `pnpm cms add <package>`, never plain `pnpm` inside `apps/cms`. Strapi needs its own pnpm 12. [Why](docs/02-run-locally.md#rules)
 - **Don't rename or delete a Strapi field that has content.** Strapi treats a rename as a new field, and the old content is lost. [Changing the schema](docs/08-strapi-schema.md#changing-the-schema)
 
 ## Repo layout
 
 ```text
 .
-├── apps/cms/             Strapi (runs in Docker)
+├── apps/cms/             Strapi
 ├── apps/web/             The website (Next.js)
 ├── docs/                 The docs, in reading order
 ├── scripts/sync-env.mjs  Copies the root .env into each app
 ├── .env.example          Template for .env
-├── docker-compose.yml    Strapi and PostgreSQL, for local use only
+├── docker-compose.yml    Strapi, PostgreSQL and MinIO, for local use only
 └── CLAUDE.md             Notes for Claude Code
 ```
 

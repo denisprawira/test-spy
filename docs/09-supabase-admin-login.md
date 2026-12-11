@@ -41,7 +41,7 @@ The rest of this page is about the member sign-in.
    SUPABASE_SEEDER_API_KEY=<directory API key>
    ```
 
-   Then run `pnpm env:sync && docker compose restart strapi`. On Railway, set the same 4 on the `cms` service.
+   Then restart `pnpm dev`. On Railway, set the same 4 on the `cms` service.
 3. **First run:** sign in to `/admin` as a Super Admin, open **User access**, click **Give access to all content** for each role you'll grant (for example Editor), then grant access to people.
 
 ## Using the User access page
@@ -80,7 +80,7 @@ Each action needs the matching Strapi permission: **Users: create and update** t
 |---|---|
 | The member sign-in doesn't work, and you need to get in | Open `/admin/auth/login?method=admin` and use the admin sign-in |
 | "This form expired" | The form is older than 30 minutes. Sign in again |
-| "Member sign-in is not set up yet" | Set `SUPABASE_URL` and `SUPABASE_ANON_KEY`, then `pnpm env:sync && docker compose restart strapi` |
+| "Member sign-in is not set up yet" | Set `SUPABASE_URL` and `SUPABASE_ANON_KEY`, then restart `pnpm dev` |
 | "Too many sign-in attempts" | 5 tries in 5 minutes for that email and IP address. Wait a few minutes |
 | "Too many sign-ins right now" | Supabase is limiting sign-ins. Wait a few minutes |
 | "Wrong email or password" for a correct password | Their Supabase account may use only Google or magic links. Only email and password work here |
@@ -89,7 +89,7 @@ Each action needs the matching Strapi permission: **Users: create and update** t
 | "Your access to the admin panel was revoked or blocked" | Grant access again on User access |
 | "Could not reach the sign-in service" | Strapi can't reach Supabase. Check `SUPABASE_URL` and the server's internet connection. The Strapi log has the error |
 | "The sign-in service refused the sign-in" | Supabase refused it: usually a wrong anon key, or CAPTCHA protection is on. The Strapi log has Supabase's error code |
-| User access says "Set SUPABASE_SEEDER_URL and SUPABASE_SEEDER_API_KEY" | Set them, then `pnpm env:sync && docker compose restart strapi` |
+| User access says "Set SUPABASE_SEEDER_URL and SUPABASE_SEEDER_API_KEY" | Set them, then restart `pnpm dev` |
 | User access says "Could not load the employee directory" | The directory didn't answer, or refused the key. The Strapi log has the status |
 | Signed in, but the admin panel shows no content | Their role has no content access. Use **Give access to all content** |
 | The admin panel opens as someone else | An old "Remember me" login. Log out in the admin panel, then sign in again |
@@ -110,5 +110,5 @@ Each action needs the matching Strapi permission: **Users: create and update** t
 
 1. Delete `apps/cms/src/api/supabase-login/`, `apps/cms/src/user-access/`, `apps/cms/src/utils/supabase-login-page.ts`, `apps/cms/src/admin/app.tsx`, `apps/cms/src/admin/login-choice.ts`, `apps/cms/src/admin/pages/` and `apps/cms/config/supabase.ts`.
 2. Remove the `registerUserAccessRoutes` call from `apps/cms/src/index.ts`, and the `SUPABASE_*` lines from the root `.env` and `.env.example`.
-3. Optional: `docker compose exec strapi pnpm remove @strapi/design-system @strapi/icons`. Strapi itself still uses them.
+3. Optional: `pnpm cms remove @strapi/design-system @strapi/icons`. Strapi itself still uses them.
 4. Admin users created by **Grant access** stay. Remove them in **Settings → Administration Panel → Users** if you want.
