@@ -42,10 +42,11 @@ const config = ({
         ? {
             provider: "aws-s3",
             providerOptions: {
-              // Address browsers load files from. Strapi saves it in each file's URL.
-              baseUrl: env("MINIO_PUBLIC_URL"),
+              // Each photo's link: the endpoint plus the bucket, e.g. http://localhost:9010/spyderbilt/x.png.
+              // Browsers load photos from there too, so MINIO_ENDPOINT must be an address they can open.
+              baseUrl: `${new URL(env("MINIO_ENDPOINT", "")).origin}/${env("MINIO_BUCKET", "")}`,
               s3Options: {
-                // Address Strapi uploads to, from inside Docker.
+                // Address Strapi uploads to.
                 endpoint: env("MINIO_ENDPOINT"),
                 region: env("MINIO_REGION", "us-east-1"),
                 forcePathStyle: true,

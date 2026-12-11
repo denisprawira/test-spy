@@ -17,6 +17,8 @@ flowchart LR
   cms --> vol[/"volume<br/>/app/public/uploads"/]
 ```
 
+Photos are kept on a volume on `cms`. To keep them in MinIO instead, add it in [step 1b](#step-1b-minio-optional).
+
 Railway doesn't read your `.env`. You set each service's variables in its dashboard, as shown below. What each one means: [3. Environment variables](03-env-variables.md).
 
 ## Before you start
@@ -27,6 +29,22 @@ Railway doesn't read your `.env`. You set each service's variables in its dashbo
 ## Step 1. Database
 
 **New Project → Empty project**, then **+ New → Database → PostgreSQL**. Keep the name `Postgres`: the variables below use it.
+
+## Step 1b. MinIO (optional)
+
+Skip this step to keep photos on the volume (step 2.5).
+
+1. **+ New → Template**, search **MinIO**, and deploy the one at `railway.com/deploy/minio`. It adds two services: `Bucket` (the storage, with its own volume) and `Console` (a web page to browse the files). Keep the name `Bucket`: the variables below use it.
+2. The template makes no bucket. Create one and let anyone read its photos. Docker must be running on your computer. Copy `MINIO_PUBLIC_ENDPOINT`, `MINIO_ROOT_USER` and `MINIO_ROOT_PASSWORD` from **Bucket → Variables** into:
+
+   ```sh
+   docker run --rm --entrypoint sh minio/mc -c '
+   mc alias set railway <MINIO_PUBLIC_ENDPOINT> <MINIO_ROOT_USER> <MINIO_ROOT_PASSWORD> &&
+   mc mb railway/spyderbilt &&
+   mc anonymous set download railway/spyderbilt'
+   ```
+
+   Without the last line, every photo fails with `403`.
 
 ## Step 2. Strapi (`cms`)
 
@@ -42,7 +60,18 @@ Railway doesn't read your `.env`. You set each service's variables in its dashbo
    ```
 
    Then add the 6 secrets underneath. Make new ones with the command in [The 6 secrets](03-env-variables.md#the-6-secrets), never your local ones. Optional: the 4 `SUPABASE_*` variables, for the [member sign-in](09-supabase-admin-login.md).
-5. **Volume:** right-click the service → **Attach volume**, mount path `/app/public/uploads`. Photos are saved there, so they survive redeploys.
+
+   If you added MinIO in step 1b, also paste:
+
+   ```sh
+   MINIO_ENDPOINT=https://${{Bucket.MINIO_PUBLIC_HOST}}
+   MINIO_ACCESS_KEY=${{Bucket.MINIO_ROOT_USER}}
+   MINIO_SECRET_KEY=${{Bucket.MINIO_ROOT_PASSWORD}}
+   MINIO_BUCKET=spyderbilt
+   ```
+
+   Strapi uploads to that address, and each photo's address is that plus the bucket: `https://<bucket domain>/spyderbilt/<file>`.
+5. **Volume** (skip it if you use MinIO): right-click the service → **Attach volume**, mount path `/app/public/uploads`. Photos are saved there, so they survive redeploys.
 6. **Settings → Networking → Generate Domain**
 7. Deploy. When it's up, open `https://<cms domain>/admin` **right away** and create the first admin. Until you do, anyone who opens that page can.
 
@@ -52,10 +81,10 @@ Railway doesn't read your `.env`. You set each service's variables in its dashbo
 2. With your local Strapi running, in the repo root:
 
    ```sh
-   docker compose exec strapi pnpm strapi transfer --to https://<cms domain>/admin --to-token <token>
+   pnpm cms strapi transfer --to https://<cms domain>/admin --to-token <token>
    ```
 
-   This **replaces** everything on the Railway Strapi with your local content and photos, which is fine on a new one. Admin users and API tokens are not copied.
+   This **replaces** everything on the Railway Strapi with your local content and photos, which is fine on a new one. Admin users and API tokens are not copied. With MinIO, the photos go into the bucket.
 3. In the Railway admin panel: **Settings → Users & Permissions → Roles → Public**. Check that `find` and `findOne` are ticked for Colour, Collection, Shop category, Product and Lookbook, and `find` for Site setting, Home page and About page. Without them the website gets `403` errors.
 
 ## Step 4. Website (`web`)
@@ -69,6 +98,8 @@ Railway doesn't read your `.env`. You set each service's variables in its dashbo
    CMS_URL=https://${{cms.RAILWAY_PUBLIC_DOMAIN}}/api
    CMS_MEDIA_URL=https://${{cms.RAILWAY_PUBLIC_DOMAIN}}/uploads/
    ```
+
+   With MinIO, the photos are in the bucket instead: `CMS_MEDIA_URL=https://${{Bucket.MINIO_PUBLIC_HOST}}/spyderbilt/`
 
 5. **Settings → Networking → Generate Domain**, then deploy.
 
@@ -88,5 +119,6 @@ The website's build loads every page from Strapi, so `cms` must be up before `we
 | The website shows errors, and the `web` log has `403` | Public role permissions are missing. See step 3.3 |
 | Admin login fails, or the log says "Cannot send secure cookie over unencrypted connection" | `NODE_ENV=production` is missing on `cms` |
 | Photos disappear after a redeploy | The volume isn't attached, or not at `/app/public/uploads` |
+| With MinIO, photos fail with `403` | The bucket isn't public. Run step 1b.2 again |
 | Photos fail with "hostname is not configured" | `CMS_MEDIA_URL` is wrong. Fix it, then redeploy `web` |
-| `cms` fails while installing packages | Strapi's lockfile must match pnpm 12.28.0. Install Strapi packages inside Docker only ([2. Run it on your computer](02-run-locally.md#rules)) |
+| `cms` fails while installing packages | Strapi's lockfile must match pnpm 12.28.0. Install Strapi packages with `pnpm cms add` only ([2. Run it on your computer](02-run-locally.md#rules)) |

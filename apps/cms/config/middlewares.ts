@@ -1,7 +1,8 @@
 import type { Core } from '@strapi/strapi';
 
-// Origin of the MinIO public URL (e.g. http://localhost:9010), so the admin panel may show media from it.
-const mediaOrigins = (publicUrl?: string): string[] => (publicUrl ? [new URL(publicUrl).origin] : []);
+// Origin of MinIO (MINIO_ENDPOINT, e.g. http://localhost:9010), which photo links point to (see the
+// upload config in plugins.ts), so the admin panel may show media from it.
+const mediaOrigins = (endpoint?: string): string[] => (endpoint ? [new URL(endpoint).origin] : []);
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Middlewares => [
   'strapi::logger',
@@ -18,9 +19,14 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Middlewar
             'data:',
             'blob:',
             'https://market-assets.strapi.io',
-            ...mediaOrigins(env('MINIO_PUBLIC_URL')),
+            ...mediaOrigins(env('MINIO_ENDPOINT')),
           ],
-          'media-src': ["'self'", 'data:', 'blob:', ...mediaOrigins(env('MINIO_PUBLIC_URL'))],
+          'media-src': [
+            "'self'",
+            'data:',
+            'blob:',
+            ...mediaOrigins(env('MINIO_ENDPOINT')),
+          ],
           upgradeInsecureRequests: null,
         },
       },

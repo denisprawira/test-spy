@@ -1,36 +1,20 @@
-# Local development: Strapi and Postgres. Start everything with `pnpm dev` from the root.
-# Strapi reads its settings from apps/cms/.env, which `pnpm env:sync` copies from the root .env.
-# Uploaded media is saved in apps/cms/public/uploads and served by Strapi at /uploads.
+# Local development: Postgres and MinIO for Strapi, which runs on your computer (apps/cms).
+# Start everything with `pnpm dev` from the root. Both listen on localhost only.
+# Uploaded photos are saved in MinIO when the MINIO_* variables are set in .env (as in .env.example),
+# otherwise in apps/cms/public/uploads, served by Strapi at /uploads.
 # Fixed project name, so the repo folder can be renamed and Docker still finds the same
-# containers and data (cms-strapi, cms-postgres, cms_postgres_data, cms_strapi_node_modules).
+# containers and data (cms-postgres, cms-minio, cms_postgres_data, cms_minio_data).
 name: cms
 
 services:
-  strapi:
-    image: node:22-alpine
-    container_name: cms-strapi
-    working_dir: /app
-    restart: unless-stopped
-    ports:
-      - "127.0.0.1:1337:1337" # localhost only: the MCP plugin endpoints have no auth
-    volumes:
-      - ./apps/cms:/app
-      - strapi_node_modules:/app/node_modules
-      # Read-only: the seeder (apps/cms/scripts/seed) reads the site's lib/data.ts and photos from here.
-      - ./apps/web:/web:ro
-    environment:
-      COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
-    command: sh -c "corepack enable && pnpm install && pnpm develop"
-    depends_on:
-      postgres:
-        condition: service_healthy
-
   postgres:
     image: postgres:17
     container_name: cms-postgres
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:5433:5432" # 5433, so it doesn't clash with a Postgres already on 5432
     environment:
-      # Local only: no port is published, so only Strapi can reach it. Must match DATABASE_URL in .env.
+      # Local only. Must match DATABASE_URL in .env.
       POSTGRES_USER: strapi
       POSTGRES_PASSWORD: strapi
       POSTGRES_DB: strapi
@@ -42,6 +26,29 @@ services:
       timeout: 5s
       retries: 10
 
+  minio:
+    # Photo storage that works like S3. Strapi uploads to http://localhost:9010 (MINIO_ENDPOINT in
+    # .env), and browsers load photos from the same address. Console: http://localhost:9011
+    image: bitnamilegacy/minio:2025.5.24-debian-12-r5
+    container_name: cms-minio
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:9010:9000"
+      - "127.0.0.1:9011:9001"
+    environment:
+      # Local only. Must match MINIO_ACCESS_KEY, MINIO_SECRET_KEY and MINIO_BUCKET in .env.
+      MINIO_ROOT_USER: spyderbilt
+      MINIO_ROOT_PASSWORD: spyderbilt-secret
+      # Creates the bucket at start and lets anyone read its files ("download"), so photos load.
+      MINIO_DEFAULT_BUCKETS: spyderbilt:download
+    volumes:
+      - minio_data:/bitnami/minio/data
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:9000/minio/health/live"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
 volumes:
   postgres_data:
-  strapi_node_modules:
+  minio_data:
