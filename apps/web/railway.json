@@ -1,10 +1,10 @@
 {
   "$schema": "https://railway.com/railway.schema.json",
   "build": {
-    "buildCommand": "pnpm --filter ./apps/web build"
+    "buildCommand": "pnpm --dir apps/web build"
   },
   "deploy": {
-    "startCommand": "pnpm --filter ./apps/web start",
+    "startCommand": "pnpm --dir apps/web start",
     "restartPolicyType": "ON_FAILURE"
   }
 }
