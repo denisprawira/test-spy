@@ -214,7 +214,7 @@ A photo's `focus` works like the CSS `object-position`.
 ## Changing the schema
 
 1. Edit the JSON in `apps/cms/src`, or use the **Content-Type Builder** in the admin panel, which writes the same files. The builder only works locally.
-2. Strapi restarts and updates the database. Check the `[cms]` log for errors.
+2. Strapi restarts and updates the database. Check the `//:dev:cms` log of `pnpm dev` for errors.
 3. **Don't rename or delete a field that has content.** Strapi treats a rename as a new field, and the old content is lost.
 4. Check the types: `pnpm cms exec tsc --noEmit`
 5. Update the website's types: `pnpm cms:types` ([7. How the website reads Strapi](07-website-and-strapi.md#when-the-schema-changes)).

@@ -6,3 +6,6 @@ apps/web/.env.local
 
 node_modules/
 .DS_Store
+
+# Turborepo cache
+.turbo

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A pnpm monorepo for the Spyderbilt brand site. The site presents the range; it doesn't sell it (no prices or cart, "Find it at Planet Surf" links out).
+A pnpm + Turborepo monorepo for the Spyderbilt brand site. The site presents the range; it doesn't sell it (no prices or cart, "Find it at Planet Surf" links out).
 
 - `apps/cms`: Strapi 5 with PostgreSQL, photos in MinIO. Strapi runs on the host; Postgres (localhost:5433) and MinIO (localhost:9010) run in Docker.
 - `apps/web`: Next.js 16 (App Router, React 19, Tailwind 4). Runs on the host and reads Strapi's REST API.
@@ -17,16 +17,16 @@ Run from the repo root.
 
 | Command | What it does |
 |---|---|
-| `pnpm dev` | Syncs env, starts Postgres + MinIO in Docker, then Strapi (`strapi develop`) and `next dev`. Web on :3000, admin on :1337/admin, photos on :9010, MinIO console on :9011 |
+| `pnpm dev` | Syncs env, then `turbo run dev dev:cms`: Postgres + MinIO in Docker, Strapi (`strapi develop`, root task `//#dev:cms`) and `next dev`. Web on :3000, admin on :1337/admin, photos on :9010, MinIO console on :9011 |
 | `pnpm dev:cms`, `pnpm dev:web` | One side only (`dev:cms` includes the containers) |
 | `pnpm stop` | Stops the containers; data stays |
 | `pnpm seed` | Fills Strapi with the site's content |
 | `pnpm cms <args>` | Runs Strapi's pinned pnpm 12 in `apps/cms` (`scripts/cms.mjs`, via npx): `pnpm cms add <pkg>`, `pnpm cms strapi <command>` |
 | `pnpm lint` | ESLint on `apps/web` |
-| `pnpm build` | Builds `apps/web`, which is also its type check. **Strapi must be running**: the build loads every page from it |
+| `pnpm build` | `turbo run build`: builds `apps/web` (`@repo/spy-website`), which is also its type check. **Strapi must be running**: the build loads every page from it. Cached in `.turbo`; `pnpm build --force` rebuilds |
 | `pnpm cms:types` | Regenerates `apps/web/lib/cms/schema.d.ts` from Strapi's OpenAPI spec |
 | `pnpm cms exec tsc --noEmit` | Type-checks Strapi |
-| `docker compose logs -f postgres` / `minio` | The containers' logs. Strapi's log is the `[cms]` output of `pnpm dev` |
+| `docker compose logs -f postgres` / `minio` | The containers' logs. Strapi's log is the `//:dev:cms` output of `pnpm dev` |
 
 There is no test suite. Verify website changes with `pnpm lint` and `pnpm build`.
 
@@ -34,7 +34,8 @@ There is no test suite. Verify website changes with `pnpm lint` and `pnpm build`
 
 - **Use `pnpm cms` for anything pnpm in `apps/cms`, never plain `pnpm` or `corepack pnpm` there.** Strapi pins pnpm 12 (`packageManager`) with a minimum-release-age policy and its own lockfile, and `apps/cms` is excluded from the root workspace. The root's pnpm 9 can't switch to pnpm 12 (it crashes with `Cannot find module …/pnpm.cjs`), and corepack older than 0.36 can't start it either, so `scripts/cms.mjs` runs the pinned version through npx.
 - **Website packages** install from the root: `pnpm --filter ./apps/web add <package>`.
-- **Edit only the root `.env`.** It has `# [cms]` and `# [web]` sections; `pnpm env:sync` (`scripts/sync-env.mjs`) copies them to `apps/cms/.env` and `apps/web/.env.local`, which get overwritten. Strapi reads env only at start: restart `pnpm dev`. Keep `HOST=127.0.0.1`: the dev-only MCP plugin has no auth.
+- **Edit only the root `.env`.** It has `# [cms]` and `# [web]` sections; `pnpm env:sync` (`scripts/sync-env.mjs`) copies them to `apps/cms/.env` and `apps/web/.env.local`, which get overwritten. Only the `dev` scripts run the sync (Railway has no `.env`). Strapi reads env only at start: restart `pnpm dev`. Keep `HOST=127.0.0.1`: the dev-only MCP plugin has no auth.
+- **A new build-time variable for the website goes in `turbo.json`** (`tasks.build.env`). Turbo hides unlisted variables from `next build`, so on Railway it would silently be missing.
 - **Next.js 16.5 differs from training data.** Per `apps/web/AGENTS.md`, read the relevant guide in `apps/web/node_modules/next/dist/docs/` before writing Next code. `next dev` re-adds the block in `AGENTS.md`; commit it rather than removing it.
 
 ## Architecture
