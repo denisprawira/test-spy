@@ -28,7 +28,7 @@ pnpm install
 pnpm dev
 ```
 
-The first start takes a few minutes. When the `[cms]` log says **"Strapi started successfully"**:
+The first start takes a few minutes. When the `//:dev:cms` log says **"Strapi started successfully"**:
 
 1. Open http://localhost:1337/admin and create the first admin. It becomes the Super Admin.
 2. Fill Strapi with the website's content: `pnpm seed`
@@ -81,8 +81,10 @@ Everything is in [`docs/`](docs), in reading order. 1 to 5 are the setup, in ord
 ├── apps/web/             The website (Next.js)
 ├── docs/                 The docs, in reading order
 ├── scripts/sync-env.mjs  Copies the root .env into each app
+├── scripts/cms.mjs       Runs Strapi's pinned pnpm (`pnpm cms`)
 ├── .env.example          Template for .env
-├── docker-compose.yml    Strapi, PostgreSQL and MinIO, for local use only
+├── docker-compose.yml    PostgreSQL and MinIO, for local use only
+├── turbo.json            Turborepo tasks: build, dev, lint, cms:types
 └── CLAUDE.md             Notes for Claude Code
 ```
 

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "tasks": {
+    "build": {
+      "env": ["CMS_URL", "CMS_MEDIA_URL", "CMS_TOKEN"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "//#dev:cms": {
+      "cache": false,
+      "persistent": true
+    },
+    "lint": {},
+    "cms:types": {
+      "cache": false
+    }
+  }
+}

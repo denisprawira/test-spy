@@ -55,6 +55,8 @@ CMS_URL=http://localhost:1337/api   # the website's settings
 
 `CMS_MEDIA_URL` is read when the website starts or builds. After changing it, restart `pnpm dev`, or redeploy `web` on Railway.
 
+**Adding a website variable?** Also add its name to `env` in `turbo.json`. `pnpm build` runs through Turborepo, which only passes on the variables listed there, so on Railway an unlisted one is missing during the build.
+
 ## The 6 secrets
 
 `APP_KEYS`, `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT`, `JWT_SECRET`, `ENCRYPTION_KEY`

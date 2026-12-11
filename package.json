@@ -4,18 +4,18 @@
   "packageManager": "pnpm@9.12.2",
   "scripts": {
     "env:sync": "node scripts/sync-env.mjs",
-    "dev": "pnpm env:sync && concurrently --names cms,web --prefix-colors blue,magenta --kill-others \"pnpm dev:cms\" \"pnpm dev:web\"",
+    "dev": "pnpm env:sync && turbo run dev dev:cms",
     "dev:cms": "pnpm env:sync && docker compose up -d --wait && node scripts/cms.mjs install && node scripts/cms.mjs develop",
-    "dev:web": "pnpm env:sync && pnpm --filter ./apps/web dev",
+    "dev:web": "pnpm env:sync && turbo run dev --filter=@repo/spy-website",
     "stop": "docker compose stop",
     "cms": "node scripts/cms.mjs",
     "seed": "node scripts/cms.mjs seed",
-    "cms:types": "pnpm --filter ./apps/web cms:types",
-    "build": "pnpm env:sync && pnpm --dir apps/web build",
+    "cms:types": "turbo run cms:types",
+    "build": "turbo run build",
     "start": "pnpm --dir apps/web start",
-    "lint": "pnpm --filter ./apps/web lint"
+    "lint": "turbo run lint"
   },
   "devDependencies": {
-    "concurrently": "10.1.0"
+    "turbo": "2.11.14"
   }
 }

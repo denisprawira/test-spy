@@ -26,7 +26,7 @@ Run these in the repo root:
    pnpm dev
    ```
 
-   The first start takes a few minutes: Strapi installs its packages and builds the admin panel. Wait for **"Strapi started successfully"** in the `[cms]` log.
+   The first start takes a few minutes: Strapi installs its packages and builds the admin panel. Wait for **"Strapi started successfully"** in the `//:dev:cms` log.
 4. Open http://localhost:1337/admin and create the first admin account. It becomes the Super Admin.
 5. Fill Strapi with the website's content: `pnpm seed`. See [4. Fill Strapi with content](04-seed-content.md).
 
@@ -36,7 +36,7 @@ Run these in the repo root:
 pnpm dev
 ```
 
-- It starts PostgreSQL and MinIO in Docker, then Strapi and the website. It shows two logs in one terminal: `[cms]` is Strapi, `[web]` is the website.
+- It starts PostgreSQL and MinIO in Docker, then Strapi and the website, through Turborepo (`turbo.json`). Both logs show in one terminal: lines starting `//:dev:cms` are Strapi, `@repo/spy-website:dev` the website.
 - **Ctrl+C** stops Strapi and the website. PostgreSQL and MinIO keep running in Docker.
 - `pnpm stop` stops PostgreSQL and MinIO. Your content and photos stay.
 
@@ -114,7 +114,8 @@ Run them in the repo root.
 ├── .env                  All settings for both apps (git ignores it)
 ├── .env.example          Template for .env
 ├── docker-compose.yml    PostgreSQL and MinIO, for local use only
-└── package.json          The pnpm commands
+├── package.json          The pnpm commands
+└── turbo.json            Turborepo tasks: build, dev, lint, cms:types
 ```
 
 Strapi restarts by itself when you change files in `apps/cms/src` or `apps/cms/config`.
@@ -136,7 +137,7 @@ Strapi restarts by itself when you change files in `apps/cms/src` or `apps/cms/c
 | `Cannot find module …/pnpm.cjs` | Plain `pnpm` or `corepack` was used in `apps/cms`. Use `pnpm cms …` from the repo root |
 | Strapi says port 1337 is in use | Another Strapi is running, such as an old Docker one: `docker ps`. Stop it |
 | The website answers 500 and says "Could not find the Next.js package" | Run `pnpm install` in the repo root, delete `apps/web/.next`, and start again |
-| `[web]` says port 3000 is in use | Another `next dev` is running. Stop it |
-| Uploads fail in the Media Library | Check `docker compose ps`: `cms-minio` must be `healthy`. Then check the `[cms]` log and `docker compose logs minio` |
+| `@repo/spy-website:dev` says port 3000 is in use | Another `next dev` is running. Stop it |
+| Uploads fail in the Media Library | Check `docker compose ps`: `cms-minio` must be `healthy`. Then check the `//:dev:cms` log and `docker compose logs minio` |
 | `cms-minio` keeps restarting, and its log says `.root_user: Permission denied` | Its volume was made by another MinIO image. Hand it to this image's user: `docker run --rm -v cms_minio_data:/d alpine chown -R 1001:1001 /d`, then `docker compose restart minio` |
 | Photos uploaded before MinIO are missing on the website | They're still in `apps/cms/public/uploads`. Move them: [Photos in MinIO](#photos-in-minio) |
