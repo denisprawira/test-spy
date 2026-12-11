@@ -3,4 +3,4 @@ packages:
   # Strapi (apps/cms) installs its dependencies inside its Docker container, with pnpm 12, a
   # release-age policy and its own lockfile. Installing it here too would add macOS builds of its
   # native modules and a second lockfile. See docs/02-run-locally.md.
-  - '!apps/cms'
+  #- '!apps/cms'
