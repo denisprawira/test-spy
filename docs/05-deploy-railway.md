@@ -107,7 +107,7 @@ The website's build loads every page from Strapi, so `cms` must be up before `we
 
 ## After that
 
-- **Code:** every push to GitHub redeploys both services. To redeploy only what changed, set **Settings → Watch Paths** to `/apps/cms/**` on `cms` and `/apps/web/**` on `web`.
+- **Code:** `web` redeploys when a push changes `apps/web` or one of the root files its install and build read (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `turbo.json`). Those watch paths are in `apps/web/railway.json` and override the dashboard's. `cms` redeploys on every push; to limit it, set **Settings → Watch Paths** to `/apps/cms/**` on `cms`. If a push changed nothing watched, Railway skips the deploy ("No changes to watched files").
 - **Content:** edit at `https://<cms domain>/admin` and publish. The website shows it within about a minute.
 - **Variables:** changing one redeploys that service. Your local `.env` is separate.
 
