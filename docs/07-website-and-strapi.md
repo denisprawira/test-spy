@@ -101,4 +101,4 @@ The cache is set by `cmsCacheLife()` in `lib/cms/catalog.ts`. Don't make its `st
 
 ## Before going live
 
-**Drafts can be read.** In Strapi 5, anyone who can read a content type can ask for its drafts with `?status=draft`. The site doesn't need drafts, so close this: set `CMS_TOKEN` and remove the Public role's read access, or add a middleware that forces `status=published` on requests without a token.
+**Drafts can be read.** In Strapi 5, anyone who can read a content type can ask for its drafts with `?status=draft`. The site doesn't need drafts, so close this: set `CMS_TOKEN` and stop giving the Public role read access (Strapi adds it on every start: remove the `allowPublicRead` call in `apps/cms/src/index.ts`, then untick it under Roles → Public), or add a middleware that forces `status=published` on requests without a token.

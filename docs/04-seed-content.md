@@ -13,7 +13,7 @@ It takes about 15 seconds and ends with a summary: 9 photos, 9 colours, 7 collec
 
 - **Reads the website's content:** `apps/web/lib/data.ts` and the photos in `apps/web/public/images`. The lookbook, home page, about page and site settings come from `apps/cms/scripts/seed/pages.mts`, copied from the website's components.
 - **Publishes everything** it creates.
-- **Opens the API for reading.** It lets the Public role read (`find`, `findOne`) the 8 content types the website uses. Without that, the API answers `403 Forbidden`. Writing stays closed.
+- **Doesn't set read access.** Strapi does that itself every time it starts: it lets the Public role read (`find`, `findOne`) the 8 content types the website uses, so the API doesn't answer `403 Forbidden`. Writing stays closed. The code is in `apps/cms/src/utils/public-read.ts`.
 
 The website no longer reads `data.ts` itself. A change there reaches the site only after the next `pnpm seed`.
 

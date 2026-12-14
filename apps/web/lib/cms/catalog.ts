@@ -195,8 +195,10 @@ export async function request<T>(what: string, call: Promise<Result<T>>): Promis
     const status = result.response.status;
     const hint =
       status === 403 || status === 401
-        ? " The site may not read it: run `pnpm seed` (it gives the Public role read access) or set CMS_TOKEN."
-        : "";
+        ? " The site may not read it: restart Strapi (it gives the Public role read access when it starts) or set CMS_TOKEN."
+        : status === 404
+          ? " Strapi has no entry for it: run `pnpm seed` locally, or copy your content to a deployed Strapi with `strapi transfer` (docs/05)."
+          : "";
     throw new Error(`Strapi answered ${status} when loading ${what}.${hint}`);
   }
   return result.data;

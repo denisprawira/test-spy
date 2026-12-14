@@ -2,7 +2,8 @@
 // - the catalogue from apps/web/lib/data.ts: photos, colours, collections, shop categories, products
 //   and the stockist URL (following "Seeding from lib/data.ts" in apps/web/docs/sanity-content-model.md);
 // - the page copy transcribed in pages.mts: the lookbook, site settings, home page and about page.
-// It also lets the Public role read those content types (find, findOne), so the website needs no token.
+// The Public role's read access (find, findOne) isn't set here: Strapi adds it on every start,
+// including the start below (src/utils/public-read.ts).
 //
 // Run it with `pnpm seed` from the repo root.
 // It can run again: photos are matched by file name, colours by name and everything else by slug,
@@ -71,41 +72,6 @@ const focusForPosition = (position: string | undefined): Focus | undefined => {
 
 /** "Men, T-shirt" → "T-shirt": the card line is built from audience plus this category. */
 const categoryFromMeta = (meta: string): string => meta.slice(meta.indexOf(', ') + 2);
-
-/** What the website reads. Visitors (Strapi's Public role) may read these through the REST API, never write them. */
-const PUBLIC_READ: ContentTypeUID[] = [
-  'api::colour.colour',
-  'api::collection.collection',
-  'api::shop-category.shop-category',
-  'api::product.product',
-  'api::lookbook.lookbook',
-  'api::site-setting.site-setting',
-  'api::home-page.home-page',
-  'api::about-page.about-page',
-];
-
-/**
- * Lets the Public role call `find` on PUBLIC_READ, and `findOne` on the collection types among them
- * (single types have no findOne). Keeps permissions already given. Returns how many it added.
- */
-const allowPublicRead = async (strapi: Core.Strapi): Promise<number> => {
-  const permissions = strapi.db.query('plugin::users-permissions.permission');
-  const role = (await strapi.db
-    .query('plugin::users-permissions.role')
-    .findOne({ where: { type: 'public' } })) as { id: number } | null;
-  if (!role) throw new Error('Users & Permissions has no Public role, so the website cannot be given read access');
-
-  let added = 0;
-  for (const uid of PUBLIC_READ) {
-    const actions = strapi.contentType(uid as never).kind === 'singleType' ? ['find'] : ['find', 'findOne'];
-    for (const action of actions.map((name) => `${uid}.${name}`)) {
-      if (await permissions.findOne({ where: { action, role: role.id } })) continue;
-      await permissions.create({ data: { action, role: role.id } });
-      added += 1;
-    }
-  }
-  return added;
-};
 
 const seed = async (strapi: Core.Strapi, site: SiteData): Promise<void> => {
   const tally = new Map<string, { created: number; updated: number }>();
@@ -360,17 +326,11 @@ const seed = async (strapi: Core.Strapi, site: SiteData): Promise<void> => {
     seo: seo(aboutPage.seo),
   });
 
-  // ── Read access for the website ──
-  const permissionsAdded = await allowPublicRead(strapi);
-
   console.log('\nSeeded:');
   for (const [label, { created, updated }] of tally) {
     console.log(`  ${label.padEnd(16)} ${created} created, ${updated} updated`);
   }
-  console.log(
-    `\nPublic read access: ${PUBLIC_READ.length} content types readable without a token at /api/... ` +
-      `(${permissionsAdded} permissions added).`,
-  );
+  console.log('\nPublic read access: set by Strapi when it starts (src/utils/public-read.ts).');
 };
 
 /** Strapi's validation errors list each failing field; print them instead of a bare "ValidationError". */

@@ -85,7 +85,7 @@ Skip this step to keep photos on the volume (step 2.5).
    ```
 
    This **replaces** everything on the Railway Strapi with your local content and photos, which is fine on a new one. Admin users and API tokens are not copied. With MinIO, the photos go into the bucket.
-3. In the Railway admin panel: **Settings → Users & Permissions → Roles → Public**. Check that `find` and `findOne` are ticked for Colour, Collection, Shop category, Product and Lookbook, and `find` for Site setting, Home page and About page. Without them the website gets `403` errors.
+3. Nothing to tick for read access: Strapi lets the Public role read the 8 content types every time it starts (`apps/cms/src/utils/public-read.ts`). To check, open `https://<cms domain>/api/site-setting`. It should show the site settings, not `403` or `404`.
 
 ## Step 4. Website (`web`)
 
@@ -116,7 +116,8 @@ The website's build loads every page from Strapi, so `cms` must be up before `we
 | You see | Fix |
 |---|---|
 | The `web` build fails with "Cannot reach Strapi" | `cms` isn't up yet, or `CMS_URL` is wrong. Deploy `cms` first, then redeploy `web` |
-| The website shows errors, and the `web` log has `403` | Public role permissions are missing. See step 3.3 |
+| The website shows errors, and the `web` log has `403` | Public role permissions are missing. Strapi adds them when it starts: redeploy `cms`, then `web` |
+| The `web` build fails with "Strapi answered 404 when loading site settings" | The Railway Strapi has no content yet. Copy it over (step 3), then redeploy `web` |
 | Admin login fails, or the log says "Cannot send secure cookie over unencrypted connection" | `NODE_ENV=production` is missing on `cms` |
 | Photos disappear after a redeploy | The volume isn't attached, or not at `/app/public/uploads` |
 | With MinIO, photos fail with `403` | The bucket isn't public. Run step 1b.2 again |

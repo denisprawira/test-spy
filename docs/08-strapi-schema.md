@@ -207,7 +207,7 @@ A photo's `focus` works like the CSS `object-position`.
 | Site settings, home page, about page | `/api/site-setting`, `/api/home-page`, `/api/about-page` |
 
 - **Every endpoint and field:** http://localhost:1337/documentation (Swagger). To try requests, click **Authorize** and paste an API token.
-- **Anyone can read these 8 types**, because `pnpm seed` gives the Public role read access. Writing needs an API token.
+- **Anyone can read these 8 types**, because Strapi gives the Public role read access every time it starts (`src/utils/public-read.ts`, called from `src/index.ts`). Writing needs an API token. A new content type the website reads goes in that file's list.
 - **Links and photos aren't included unless you ask** with `populate`, for example `/api/products?populate[mainImage][populate]=image&populate[colourways]=true`.
 - **Unknown query parameters are rejected** (`strictParams` is on).
 
