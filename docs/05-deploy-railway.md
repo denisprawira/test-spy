@@ -103,7 +103,7 @@ Skip this step to keep photos on the volume (step 2.5).
 
 5. **Settings → Networking → Generate Domain**, then deploy.
 
-The website's build loads every page from Strapi, so `cms` must be up before `web` builds.
+The website's build loads every page from Strapi, so `cms` must be up before `web` builds. It doesn't need content yet: with an empty Strapi the site still deploys, with a holding line on the home page and no products, until step 3 copies the content and `web` is redeployed.
 
 ## After that
 
@@ -117,7 +117,7 @@ The website's build loads every page from Strapi, so `cms` must be up before `we
 |---|---|
 | The `web` build fails with "Cannot reach Strapi" | `cms` isn't up yet, or `CMS_URL` is wrong. Deploy `cms` first, then redeploy `web` |
 | The website shows errors, and the `web` log has `403` | Public role permissions are missing. Strapi adds them when it starts: redeploy `cms`, then `web` |
-| The `web` build fails with "Strapi answered 404 when loading site settings" | The Railway Strapi has no content yet. Copy it over (step 3), then redeploy `web` |
+| The site is up, but the home page only says "The new range is on its way" and there are no products | The Railway Strapi has no content yet. Copy it over (step 3), then redeploy `web` |
 | Admin login fails, or the log says "Cannot send secure cookie over unencrypted connection" | `NODE_ENV=production` is missing on `cms` |
 | Photos disappear after a redeploy | The volume isn't attached, or not at `/app/public/uploads` |
 | With MinIO, photos fail with `403` | The bucket isn't public. Run step 1b.2 again |

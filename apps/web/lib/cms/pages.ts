@@ -5,7 +5,7 @@
  */
 import { cacheTag } from "next/cache";
 import type { Photo } from "@/lib/catalog";
-import { CMS_TAG, cmsCacheLife, request, toPhoto } from "./catalog";
+import { CMS_TAG, cmsCacheLife, requestIfPublished, toPhoto } from "./catalog";
 import { cms, nestedPopulate } from "./client";
 import type { components } from "./schema";
 
@@ -58,18 +58,22 @@ const HOME_POPULATE = {
   campaign: { populate: { lookbook: { populate: { coverImage: { populate: "image" } } } } },
 };
 
-/** The home page. Cached like the catalogue: reloaded at most once a minute, or on revalidateTag(CMS_TAG). */
-export async function getHomePage(): Promise<HomeContent> {
+/**
+ * The home page, or null while Strapi has none (not filled in or not published yet), so a new,
+ * empty Strapi still lets the site build. Cached like the catalogue: reloaded at most once a
+ * minute, or on revalidateTag(CMS_TAG).
+ */
+export async function getHomePage(): Promise<HomeContent | null> {
   "use cache";
   cmsCacheLife();
   cacheTag(CMS_TAG);
 
-  const body = await request(
+  const body = await requestIfPublished(
     "the home page",
     cms.GET("/home-page", { params: { query: { populate: nestedPopulate(HOME_POPULATE) } } }),
   );
-  const home = body.data;
-  if (!home) throw new Error("The Home page in Strapi is empty or not published. Fill it in and publish it.");
+  const home = body?.data;
+  if (!home) return null;
   if (!home.featuredEdit?.images?.length) {
     throw new Error("The Home page's featured edit has no images in Strapi. Add at least one, then publish.");
   }

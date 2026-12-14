@@ -7,7 +7,7 @@ import { MoreFrom, StyledWith } from "@/components/items/StyledWith";
 import { Reveal } from "@/components/motion/Reveal";
 import { PageShell } from "@/components/site/PageShell";
 import { describeProduct, type Collection } from "@/lib/catalog";
-import { getCatalog } from "@/lib/cms/catalog";
+import { getCatalog, slugParams } from "@/lib/cms/catalog";
 
 /**
  * Blocking, like the collection route: the card → gallery morph needs the
@@ -17,7 +17,7 @@ export const instant = false;
 
 export async function generateStaticParams() {
   const { products } = await getCatalog();
-  return products.map((p) => ({ slug: p.slug }));
+  return slugParams(products.map((p) => p.slug));
 }
 
 export async function generateMetadata({ params }: PageProps<"/items/[slug]">): Promise<Metadata> {

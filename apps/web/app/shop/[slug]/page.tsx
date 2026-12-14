@@ -6,14 +6,14 @@ import { Reveal } from "@/components/motion/Reveal";
 import { PageShell } from "@/components/site/PageShell";
 import { ItemCard } from "@/components/ui/ItemCard";
 import { PageHead } from "@/components/ui/PageHead";
-import { getCatalog } from "@/lib/cms/catalog";
+import { getCatalog, slugParams } from "@/lib/cms/catalog";
 
 /** Blocking like the other catalogue routes, so card → item morphs land in one commit. */
 export const instant = false;
 
 export async function generateStaticParams() {
   const { shopCategories } = await getCatalog();
-  return shopCategories.map((c) => ({ slug: c.slug }));
+  return slugParams(shopCategories.map((c) => c.slug));
 }
 
 export async function generateMetadata({ params }: PageProps<"/shop/[slug]">): Promise<Metadata> {

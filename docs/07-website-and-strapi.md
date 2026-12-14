@@ -73,6 +73,7 @@ Products are listed in the order they were created in Strapi.
 - **Locally:** reload, then reload again. The first reload may still show the old version while it refreshes.
 - **On Railway:** within about a minute.
 - **`pnpm build` needs Strapi running.** It builds every page from Strapi.
+- **An empty Strapi still builds.** With no content yet, such as a new deploy before it's copied over, the home page shows a holding line, the lists are empty and no item, collection or shop page is built. Site settings or a home page that don't exist yet (`404`) count as "not there yet". The build still stops when Strapi can't be reached, answers `403`, or has a half-filled entry, such as a product without a photo.
 
 The cache is set by `cmsCacheLife()` in `lib/cms/catalog.ts`. Don't make its `stale` or `expire` shorter than 5 minutes: Next then treats the data as per-request, and the dev server shows a "Blocking Route" error.
 

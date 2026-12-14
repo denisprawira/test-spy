@@ -9,11 +9,20 @@ import { Ticker } from "@/components/home/Ticker";
 import { Triptych } from "@/components/home/Triptych";
 import { Women } from "@/components/home/Women";
 import { PageShell } from "@/components/site/PageShell";
+import { PageHead } from "@/components/ui/PageHead";
 import { getHomePage } from "@/lib/cms/pages";
 
 export default async function Home() {
   // Copy, photos and picks from the Home page in Strapi. Cached: see lib/cms/pages.ts.
   const home = await getHomePage();
+  if (!home) {
+    // Strapi has no Home page yet (a new deploy before its content is copied over).
+    return (
+      <PageShell>
+        <PageHead title="Spyderbilt" lead="The new range is on its way. Check back soon." />
+      </PageShell>
+    );
+  }
   return (
     <PageShell>
       <Hero hero={home.hero} />

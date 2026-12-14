@@ -84,7 +84,7 @@ export async function getCatalogData(): Promise<CatalogData> {
       }),
     ),
     allPages<Schemas["Colour"]>("colours", (page) => cms.GET("/colours", { params: { query: pageQuery(page) } })),
-    request("site settings", cms.GET("/site-setting")),
+    requestIfPublished("site settings", cms.GET("/site-setting")),
   ]);
 
   return {
@@ -92,8 +92,21 @@ export async function getCatalogData(): Promise<CatalogData> {
     collections: collections.map(toCollection),
     shopCategories: shopCategories.map(toShopCategory),
     colourHex: Object.fromEntries(colours.map((c) => [c.name, c.hex])),
-    stockistUrl: settings.data?.stockistUrl ?? "",
+    stockistUrl: settings?.data?.stockistUrl ?? "",
   };
+}
+
+/** A slug no entry has: what slugParams gives while Strapi has no entries yet. */
+export const PLACEHOLDER_SLUG = "__no-entries-yet__";
+
+/**
+ * generateStaticParams for a [slug] page. With Cache Components an empty list fails the build
+ * (next/dist/docs/messages/empty-generate-static-params.md), so while Strapi has no entries yet,
+ * such as a new deploy before its content is copied over, this returns one placeholder slug.
+ * The page's lookup doesn't find it and renders the not-found page.
+ */
+export function slugParams(slugs: string[]) {
+  return slugs.length > 0 ? slugs.map((slug) => ({ slug })) : [{ slug: PLACEHOLDER_SLUG }];
 }
 
 /* ───────────── Strapi → site shapes ───────────── */
@@ -182,6 +195,19 @@ async function allPages<T>(what: string, fetchPage: (page: number) => Promise<Re
 
 /** Awaits one request, and turns a failure into an error that says what to do. */
 export async function request<T>(what: string, call: Promise<Result<T>>): Promise<T> {
+  return (await load(what, call, false)) as T;
+}
+
+/**
+ * Like `request`, for a single type that may not exist yet: Strapi answers 404 until it is
+ * filled in and published (a new, empty Strapi has none). Gives undefined then, so the site
+ * still builds. Every other failure is still an error.
+ */
+export async function requestIfPublished<T>(what: string, call: Promise<Result<T>>): Promise<T | undefined> {
+  return load(what, call, true);
+}
+
+async function load<T>(what: string, call: Promise<Result<T>>, allowMissing: boolean): Promise<T | undefined> {
   let result: Result<T>;
   try {
     result = await call;
@@ -193,6 +219,7 @@ export async function request<T>(what: string, call: Promise<Result<T>>): Promis
   }
   if (result.error !== undefined || result.data === undefined) {
     const status = result.response.status;
+    if (allowMissing && status === 404) return undefined;
     const hint =
       status === 403 || status === 401
         ? " The site may not read it: restart Strapi (it gives the Public role read access when it starts) or set CMS_TOKEN."

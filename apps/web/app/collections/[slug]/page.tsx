@@ -5,7 +5,7 @@ import { CollectionHero } from "@/components/collections/CollectionHero";
 import { CollectionStory } from "@/components/collections/CollectionStory";
 import { NextCollection } from "@/components/collections/NextCollection";
 import { PageShell } from "@/components/site/PageShell";
-import { getCatalog } from "@/lib/cms/catalog";
+import { getCatalog, slugParams } from "@/lib/cms/catalog";
 
 /**
  * Block on navigation instead of streaming this page into a shared shell: the
@@ -17,7 +17,7 @@ export const instant = false;
 
 export async function generateStaticParams() {
   const { collections } = await getCatalog();
-  return collections.map((c) => ({ slug: c.slug }));
+  return slugParams(collections.map((c) => c.slug));
 }
 
 export async function generateMetadata({ params }: PageProps<"/collections/[slug]">): Promise<Metadata> {

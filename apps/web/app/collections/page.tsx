@@ -27,21 +27,26 @@ export default async function CollectionsPage() {
         lead="Seven families, one attitude. Pick a collection and see every piece in it."
       />
       <div className="flex flex-col gap-3 px-5 pb-16 lg:gap-4 lg:px-gutter lg:pb-32">
-        {rows.map((row, r) => (
-          <div key={row.scale} className="flex flex-col gap-3 md:flex-row lg:gap-4">
-            {row.slugs.map((slug, i) => (
-              <CollectionTile
-                key={slug}
-                collection={getCollection(slug) as Collection}
-                scale={row.scale}
-                index={i}
-                priority={r === 0}
-                sizes={row.slugs.length === 3 ? "(min-width: 768px) 30vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
-                className="md:flex-1"
-              />
-            ))}
-          </div>
-        ))}
+        {rows.map((row, r) => {
+          // Only collections Strapi has: a new, empty Strapi has none yet.
+          const collections = row.slugs.map(getCollection).filter((c): c is Collection => Boolean(c));
+          if (collections.length === 0) return null;
+          return (
+            <div key={row.scale} className="flex flex-col gap-3 md:flex-row lg:gap-4">
+              {collections.map((collection, i) => (
+                <CollectionTile
+                  key={collection.slug}
+                  collection={collection}
+                  scale={row.scale}
+                  index={i}
+                  priority={r === 0}
+                  sizes={row.slugs.length === 3 ? "(min-width: 768px) 30vw, 100vw" : "(min-width: 768px) 45vw, 100vw"}
+                  className="md:flex-1"
+                />
+              ))}
+            </div>
+          );
+        })}
       </div>
     </PageShell>
   );

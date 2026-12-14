@@ -5,7 +5,6 @@ import { DrawRule, Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
 import { PageShell } from "@/components/site/PageShell";
 import { ItemCard } from "@/components/ui/ItemCard";
-import type { Product } from "@/lib/catalog";
 import { getCatalog } from "@/lib/cms/catalog";
 import { crops, type Crop } from "@/lib/data";
 
@@ -54,7 +53,9 @@ export default async function LookbookPage() {
         </div>
         <ul className="grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10">
           {pieces.map(({ slug, crop }, i) => {
-            const p = getProduct(slug) as Product;
+            const p = getProduct(slug);
+            // Only products Strapi has: a new, empty Strapi has none yet.
+            if (!p) return null;
             return (
               <Reveal as="li" key={slug} delay={(i % 4) * 0.08} y={48}>
                 <ItemCard product={p} crop={crop} showColours={false} sizes="(min-width: 1024px) 21vw, 50vw" />
